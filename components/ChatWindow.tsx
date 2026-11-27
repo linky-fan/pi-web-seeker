@@ -88,6 +88,7 @@ export function ChatWindow({
       ? `cwd:${newSessionCwd}`
       : "new";
   const canControlSession = Boolean(session || agent.isNew);
+  const isEmptyNew = agent.isNew && agent.messages.length === 0 && !agent.streamState.isStreaming && !agent.agentRunning;
   const availableThinkingLevels = agent.displayModel
     ? agent.modelThinkingLevels[`${agent.displayModel.provider}:${agent.displayModel.modelId}`] ?? null
     : null;
@@ -130,6 +131,7 @@ export function ChatWindow({
     promptHistory,
     draftStorageKey,
     cwd: activeCwd,
+    showQuickStart: isEmptyNew && Boolean(activeCwd),
     onActivityChange: onComposerActivityChange,
   }), [
     activeCwd,
@@ -164,6 +166,7 @@ export function ChatWindow({
     canControlSession,
     currentThinkingLevelMap,
     draftStorageKey,
+    isEmptyNew,
     onComposerActivityChange,
     onSoundToggle,
     promptHistory,
@@ -178,7 +181,6 @@ export function ChatWindow({
     () => agent.extensionWidgets.filter((widget) => widget.placement !== "aboveEditor"),
     [agent.extensionWidgets],
   );
-  const isEmptyNew = agent.isNew && agent.messages.length === 0 && !agent.streamState.isStreaming && !agent.agentRunning;
 
   if (agent.loading) {
     return <div className="flex h-full items-center justify-center text-text-muted">Loading session...</div>;

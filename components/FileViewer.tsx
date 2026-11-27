@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useRef, useCallback, useMemo, type HTMLProps } from "react";
+import dynamic from "next/dynamic";
 import { CodeHighlighter, normalizeLanguage, vs, vscDarkPlus } from "@/lib/syntax-highlighting";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -24,6 +25,11 @@ interface FileData {
   size: number;
 }
 
+const NotebookViewerPanel = dynamic(
+  () => import("./NotebookViewer").then((module) => module.NotebookViewer),
+  { ssr: false },
+);
+
 const IMAGE_EXTS = new Set(["png", "jpg", "jpeg", "gif", "webp", "svg", "bmp", "ico", "avif"]);
 const AUDIO_EXTS = new Set(["mp3", "wav", "ogg", "oga", "opus", "m4a", "aac", "flac", "weba", "webm"]);
 const CODE_HIGHLIGHT_MAX_BYTES = 100 * 1024;
@@ -31,6 +37,10 @@ const MARKDOWN_AUTO_PREVIEW_MAX_BYTES = 80 * 1024;
 const MARKDOWN_PREVIEW_MAX_BYTES = 200 * 1024;
 const TEXT_TRUNCATE_BYTES = 300 * 1024;
 const TEXT_TRUNCATE_LINES = 2000;
+
+function isNotebookPath(filePath: string): boolean {
+  return getFileName(filePath).toLowerCase().endsWith(".ipynb");
+}
 
 function isImagePath(filePath: string): boolean {
   const base = getFileName(filePath);
@@ -572,6 +582,9 @@ function AudioViewer({ filePath, cwd }: { filePath: string; cwd?: string }) {
 }
 
 export function FileViewer({ filePath, cwd, lineNumber }: Props) {
+  if (isNotebookPath(filePath)) {
+    return <NotebookViewerPanel filePath={filePath} cwd={cwd} />;
+  }
   if (isImagePath(filePath)) {
     return <ImageViewer filePath={filePath} cwd={cwd} />;
   }

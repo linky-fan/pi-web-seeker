@@ -312,7 +312,7 @@ export function useComposerDraftController(options: Options) {
   return {
     value, setValue, attachedImages, canSend, textareaRef, fileInputRef, imperativeHandle,
     setFocused, resizeTextarea, resetHistoryNavigation, setInputValue, removeImage,
-    processImageFiles, insertSnippet, handlePaste, handleSend, sendQueued, browseHistory,
+    processImageFiles, insertIfEmpty, insertSnippet, handlePaste, handleSend, sendQueued, browseHistory,
   };
 }
 

@@ -16,6 +16,7 @@ const IGNORED_NAMES = new Set([
 const IGNORED_SUFFIXES = [".pyc"];
 
 const TEXT_PREVIEW_MAX_BYTES = 2 * 1024 * 1024;
+const NOTEBOOK_PREVIEW_MAX_BYTES = 10 * 1024 * 1024;
 const IMAGE_PREVIEW_MAX_BYTES = 10 * 1024 * 1024;
 const DIRECTORY_CACHE_TTL_MS = 10_000;
 const GIT_TRACKED_CACHE_TTL_MS = 15_000;
@@ -65,7 +66,7 @@ const EXT_TO_LANGUAGE: Record<string, string> = {
   go: "go", rs: "rust", java: "java", kt: "kotlin", swift: "swift",
   c: "c", cpp: "cpp", h: "c", hpp: "cpp", cs: "csharp",
   html: "html", htm: "html", css: "css", scss: "css", less: "css",
-  json: "json", jsonl: "json", yaml: "yaml", yml: "yaml",
+  json: "json", jsonl: "json", ipynb: "json", yaml: "yaml", yml: "yaml",
   toml: "toml", xml: "xml", md: "markdown", mdx: "markdown",
   sh: "bash", bash: "bash", zsh: "bash", fish: "bash",
   sql: "sql", graphql: "graphql", gql: "graphql",
@@ -420,8 +421,11 @@ export async function GET(
       if (audioMime) {
         return streamFile(filePath, stat, audioMime, request.headers.get("range"));
       }
-      if (stat.size > TEXT_PREVIEW_MAX_BYTES) {
-        return NextResponse.json({ error: "File too large for preview (>2MB)" }, { status: 413 });
+      const isNotebook = getExt(filePath) === "ipynb";
+      const previewLimit = isNotebook ? NOTEBOOK_PREVIEW_MAX_BYTES : TEXT_PREVIEW_MAX_BYTES;
+      if (stat.size > previewLimit) {
+        const maxSize = isNotebook ? "10MB" : "2MB";
+        return NextResponse.json({ error: `File too large for preview (>${maxSize})` }, { status: 413 });
       }
       const content = fs.readFileSync(filePath, "utf-8");
       const language = getLanguage(filePath);

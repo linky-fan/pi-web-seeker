@@ -5,6 +5,24 @@ export const THINKING_LEVELS: readonly ThinkingLevel[] = ["auto", "off", "minima
 export const HISTORY_LIMIT = 50;
 export const DRAFT_STORAGE_KEY = "pi-web.chat.draft";
 
+export const QUICK_START_ACTIONS = [
+  {
+    titleKey: "quickStart.understand",
+    badgeKey: "quickStart.readOnly",
+    promptKey: "quickStart.prompt.understand",
+  },
+  {
+    titleKey: "quickStart.reviewChanges",
+    badgeKey: "quickStart.readOnly",
+    promptKey: "quickStart.prompt.reviewChanges",
+  },
+  {
+    titleKey: "quickStart.runTests",
+    badgeKey: "quickStart.runsCommands",
+    promptKey: "quickStart.prompt.runTests",
+  },
+] as const;
+
 export const PROMPT_SNIPPETS = [
   { labelKey: "snippets.review", text: "Review the current changes and call out bugs, risks, and missing tests." },
   { labelKey: "snippets.explain", text: "Explain how this part of the code works and where the important entry points are." },

@@ -85,6 +85,7 @@ export interface ChatInputProps {
   promptHistory?: string[];
   draftStorageKey?: string;
   cwd?: string | null;
+  showQuickStart?: boolean;
   onActivityChange?: (activity: ComposerActivity) => void;
 }
 

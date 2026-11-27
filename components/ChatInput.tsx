@@ -199,10 +199,11 @@ export const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(function Ch
             reviewerName={reviewerName}
             onBuddyReviewerChange={props.onBuddyReviewerChange}
             onInsertSnippet={draft.insertSnippet}
+            onQuickStart={draft.insertIfEmpty}
+            showQuickStart={props.showQuickStart ?? false}
             menus={menus}
             t={t}
           />
-          <div style={{ flex: "1 1 24px", minWidth: 0 }} />
           <ComposerRuntimeControls
             menus={menus}
             isStreaming={props.isStreaming}

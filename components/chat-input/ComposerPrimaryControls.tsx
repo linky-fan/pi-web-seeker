@@ -1,9 +1,9 @@
 "use client";
 
-import { memo } from "react";
+import { memo, useState } from "react";
 import { createPortal } from "react-dom";
 import type { BuddyMode, ModelRef, PlanExecutionMode, PlanMode } from "@/lib/plan-mode";
-import { getBuddyReviewerControlPresentation, PROMPT_SNIPPETS, shouldShowBuddyReviewerControl } from "./helpers";
+import { getBuddyReviewerControlPresentation, PROMPT_SNIPPETS, QUICK_START_ACTIONS, shouldShowBuddyReviewerControl } from "./helpers";
 import type { ModelGroup, ModelOption, Translate } from "./types";
 import type { ComposerMenusController } from "./useComposerMenusController";
 
@@ -27,12 +27,15 @@ interface Props {
   reviewerName: string | null;
   onBuddyReviewerChange?: (provider: string, modelId: string) => boolean | Promise<boolean>;
   onInsertSnippet: (text: string) => void;
+  onQuickStart: (prompt: string) => boolean;
+  showQuickStart: boolean;
   menus: ComposerMenusController;
   t: Translate;
 }
 
 export const ComposerPrimaryControls = memo(function ComposerPrimaryControls(props: Props) {
   const { menus } = props;
+  const [draftNotice, setDraftNotice] = useState(false);
   const reviewerControl = getBuddyReviewerControlPresentation(props.buddyMode, props.reviewerName, props.t);
   return (
     <div style={{ flex: "1 1 280px", minWidth: 0, display: "flex", alignItems: "center", gap: 4, flexWrap: "wrap", rowGap: 4 }}>
@@ -87,8 +90,8 @@ export const ComposerPrimaryControls = memo(function ComposerPrimaryControls(pro
           }
         }}
         style={{
-          flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", gap: 5,
-          height: 32, padding: "0 8px", background: props.attachmentCount ? "var(--bg-selected)" : "var(--bg-panel-paint)",
+          flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", gap: 4,
+          height: 32, padding: "0 7px", background: props.attachmentCount ? "var(--bg-selected)" : "var(--bg-panel-paint)",
           border: "1px solid var(--border)", borderRadius: 8, color: props.attachmentCount ? "var(--accent)" : "var(--text-muted)",
           cursor: "pointer", fontSize: 11, fontWeight: 600, whiteSpace: "nowrap",
           transition: "background 0.12s, color 0.12s, border-color 0.12s",
@@ -119,13 +122,13 @@ export const ComposerPrimaryControls = memo(function ComposerPrimaryControls(pro
         <button
           data-motion-control
           onClick={() => menus.setSnippetDropdownOpen((open) => !open)}
-          title={props.t("chat.promptSnippetsTitle")}
-          aria-label={props.t("chat.promptSnippetsTitle")}
+          title={props.showQuickStart ? `${props.t("quickStart.title")} / ${props.t("chat.promptSnippetsTitle")}` : props.t("chat.promptSnippetsTitle")}
+          aria-label={props.showQuickStart ? `${props.t("quickStart.title")} / ${props.t("chat.promptSnippetsTitle")}` : props.t("chat.promptSnippetsTitle")}
           aria-haspopup="menu"
           aria-expanded={menus.snippetDropdownOpen}
           style={{
-            flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", gap: 5,
-            height: 32, padding: "0 9px", background: menus.snippetDropdownOpen ? "var(--bg-hover)" : "var(--bg-panel-paint)",
+            flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", gap: 4,
+            height: 32, padding: "0 7px", background: menus.snippetDropdownOpen ? "var(--bg-hover)" : "var(--bg-panel-paint)",
             border: "1px solid var(--border)", borderRadius: 8, color: menus.snippetDropdownOpen ? "var(--accent)" : "var(--text-muted)",
             cursor: "pointer", fontSize: 11, fontWeight: 600, whiteSpace: "nowrap", transition: "background 0.12s, color 0.12s, border-color 0.12s",
           }}
@@ -143,7 +146,7 @@ export const ComposerPrimaryControls = memo(function ComposerPrimaryControls(pro
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
             <path d="M4 6h16" /><path d="M4 12h10" /><path d="M4 18h7" /><path d="M17 14l3 3-3 3" />
           </svg>
-          <span style={{ lineHeight: 1 }}>{props.t("chat.promptSnippetsShort")}</span>
+          <span style={{ lineHeight: 1 }}>{props.showQuickStart ? props.t("quickStart.menuShort") : props.t("chat.promptSnippetsShort")}</span>
         </button>
         {menus.snippetDropdownOpen && (
           <div ref={menus.snippetDropdownPanelRef} className="pi-popover pi-snippet-popover" role="menu" style={{
@@ -151,31 +154,59 @@ export const ComposerPrimaryControls = memo(function ComposerPrimaryControls(pro
             border: "1px solid var(--border)", borderRadius: 8, boxShadow: "0 -4px 16px rgba(0,0,0,0.10)",
             overflow: "hidden", minWidth: 260, maxWidth: "calc(100vw - 32px)",
           }}>
-            {PROMPT_SNIPPETS.map((snippet) => (
-              <button
-                key={snippet.labelKey}
-                role="menuitem"
-                onClick={() => {
-                  menus.setSnippetDropdownOpen(false);
-                  props.onInsertSnippet(snippet.text);
-                }}
-                style={{ display: "grid", gridTemplateColumns: "72px minmax(0, 1fr)", gap: 8, width: "100%", padding: "8px 12px", background: "none", border: "none", color: "var(--text-muted)", cursor: "pointer", fontSize: 12, textAlign: "left" }}
-                onMouseEnter={(event) => {
-                  event.currentTarget.style.background = "var(--bg-hover)";
-                  event.currentTarget.style.color = "var(--text)";
-                }}
-                onMouseLeave={(event) => {
-                  event.currentTarget.style.background = "none";
-                  event.currentTarget.style.color = "var(--text-muted)";
-                }}
-              >
-                <span style={{ color: "var(--text)", fontWeight: 600 }}>{props.t(snippet.labelKey)}</span>
-                <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{snippet.text}</span>
-              </button>
-            ))}
-          </div>
-        )}
-      </div>
+              {props.showQuickStart && (
+                  <>
+                    <div style={{ padding: "7px 12px 4px", color: "var(--text-dim)", fontSize: 10, fontWeight: 650, letterSpacing: "0.04em" }}>
+                      {props.t("quickStart.title")}
+                    </div>
+                    {QUICK_START_ACTIONS.map((action) => {
+                      const title = props.t(action.titleKey);
+                      const badge = props.t(action.badgeKey);
+                      return (
+                        <button
+                          key={action.titleKey}
+                          type="button"
+                          role="menuitem"
+                          aria-label={`${title}, ${badge}`}
+                          onClick={() => {
+                            menus.setSnippetDropdownOpen(false);
+                            setDraftNotice(!props.onQuickStart(props.t(action.promptKey)));
+                          }}
+                          style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) auto", gap: 12, alignItems: "center", width: "100%", padding: "8px 12px", background: "none", border: "none", color: "var(--text-muted)", cursor: "pointer", fontSize: 12, textAlign: "left" }}
+                          onMouseEnter={(event) => { event.currentTarget.style.background = "var(--bg-hover)"; event.currentTarget.style.color = "var(--text)"; }}
+                          onMouseLeave={(event) => { event.currentTarget.style.background = "none"; event.currentTarget.style.color = "var(--text-muted)"; }}
+                        >
+                          <span>{title}</span>
+                          <span style={{ color: "var(--text-dim)", fontSize: 10, whiteSpace: "nowrap" }}>{badge}</span>
+                        </button>
+                      );
+                    })}
+                    <div aria-hidden="true" style={{ margin: "5px 10px", borderTop: "1px solid var(--border)" }} />
+                  </>
+              )}
+              <div style={{ padding: "5px 12px 4px", color: "var(--text-dim)", fontSize: 10, fontWeight: 650, letterSpacing: "0.04em" }}>
+                {props.t("chat.promptSnippetsShort")}
+              </div>
+              {PROMPT_SNIPPETS.map((snippet) => (
+                <button
+                  key={snippet.labelKey}
+                  role="menuitem"
+                  onClick={() => {
+                    menus.setSnippetDropdownOpen(false);
+                    props.onInsertSnippet(snippet.text);
+                  }}
+                  style={{ display: "grid", gridTemplateColumns: "72px minmax(0, 1fr)", gap: 8, width: "100%", padding: "8px 12px", background: "none", border: "none", color: "var(--text-muted)", cursor: "pointer", fontSize: 12, textAlign: "left" }}
+                  onMouseEnter={(event) => { event.currentTarget.style.background = "var(--bg-hover)"; event.currentTarget.style.color = "var(--text)"; }}
+                  onMouseLeave={(event) => { event.currentTarget.style.background = "none"; event.currentTarget.style.color = "var(--text-muted)"; }}
+                >
+                  <span style={{ color: "var(--text)", fontWeight: 600 }}>{props.t(snippet.labelKey)}</span>
+                  <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{snippet.text}</span>
+                </button>
+              ))}
+            </div>
+          )}
+          {draftNotice && <div role="status" style={{ position: "absolute", bottom: "calc(100% + 6px)", left: 0, zIndex: 100, padding: "5px 8px", border: "1px solid var(--border)", borderRadius: 6, background: "var(--bg-paint)", color: "var(--text-muted)", fontSize: 11, whiteSpace: "nowrap", boxShadow: "0 -4px 16px rgba(0,0,0,0.10)" }}>{props.t("quickStart.draftExists")}</div>}
+        </div>
 
       {props.modelOptions.length > 0 && props.currentName && props.onModelChange && (
         <div ref={menus.dropdownRef} data-motion-control style={{ position: "relative" }}>
@@ -188,7 +219,7 @@ export const ComposerPrimaryControls = memo(function ComposerPrimaryControls(pro
             }}
             disabled={props.isStreaming}
             style={{
-              display: "flex", alignItems: "center", gap: 6, padding: "8px 12px", height: 32, maxWidth: 220, overflow: "hidden",
+              display: "flex", alignItems: "center", gap: 4, padding: "8px 9px", height: 32, maxWidth: 150, overflow: "hidden",
               background: menus.modelDropdownOpen ? "var(--bg-hover)" : "none", border: "none", borderRadius: 9,
               color: "var(--text-muted)", cursor: props.isStreaming ? "not-allowed" : "pointer", fontSize: 12,
               opacity: props.isStreaming ? 0.5 : 1, transition: "background 0.12s, color 0.12s",
@@ -260,7 +291,7 @@ export const ComposerPrimaryControls = memo(function ComposerPrimaryControls(pro
             type="button" aria-haspopup="menu" aria-expanded={menus.reviewerDropdownOpen} disabled={props.isStreaming}
             onClick={() => menus.setReviewerDropdownOpen((open) => !open)} title={reviewerControl.title}
             style={{
-              height: 32, maxWidth: 210, display: "flex", alignItems: "center", gap: 6, padding: "0 9px",
+              height: 32, maxWidth: 150, display: "flex", alignItems: "center", gap: 4, padding: "0 7px",
               background: menus.reviewerDropdownOpen ? "var(--bg-hover)" : "var(--bg-panel-paint)",
               border: `1px solid ${props.buddyMode !== "off" ? "rgba(234,179,8,0.28)" : "var(--border)"}`,
               borderRadius: 8, color: props.buddyMode !== "off" ? "rgba(180,130,0,1)" : "var(--text-muted)",

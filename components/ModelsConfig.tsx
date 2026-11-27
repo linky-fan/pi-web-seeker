@@ -87,6 +87,7 @@ const PROVIDER_ICONS: Record<string, { Icon: IconComponent; hasColor: boolean }>
   "together":               { Icon: TogetherColorIcon,    hasColor: true },
   "grok":                   { Icon: GrokIcon,             hasColor: false },
   "stepfun":                { Icon: StepfunIcon,         hasColor: false },
+  "moss":                   { Icon: OpenAIIcon,          hasColor: false },
   "stepfun-step-plan":      { Icon: StepfunIcon,         hasColor: false },
 };
 
@@ -265,6 +266,31 @@ const PROVIDER_TEMPLATES: ProviderTemplate[] = [
         {
           id: "nex-agi/Nex-N2-Pro",
           name: "Nex N2 Pro",
+        },
+      ],
+    },
+  },
+  {
+    id: "moss",
+    labelKey: "models.template.moss",
+    descriptionKey: "models.template.mossDesc",
+    providerName: "moss",
+    provider: {
+      baseUrl: "https://api.mosi.cn/v1",
+      api: "openai-completions",
+      models: [
+        {
+          id: "nex-n2.6",
+          name: "Nex N2.6",
+          reasoning: false,
+          input: ["text", "image"],
+          contextWindow: 131072,
+          maxTokens: 131072,
+          compat: {
+            supportsDeveloperRole: false,
+            supportsStore: false,
+            maxTokensField: "max_tokens",
+          },
         },
       ],
     },

@@ -1201,12 +1201,6 @@ html[data-ui="fluid"] .pi-fluid-drawer-title {
   line-height: 1.35;
 }
 
-html[data-ui="fluid"] .pi-center-pane {
-  position: relative;
-  min-width: 0 !important;
-  /* No background: the app-level gradient is the only paint surface. */
-}
-
 html[data-ui="fluid"] .pi-fluid-workspace-title,
 html[data-ui="fluid"] .pi-fluid-workspace-meta {
   min-width: 0;
@@ -2100,10 +2094,6 @@ html[data-ui="fluid"] .pi-fluid-composer-panel .pi-command-controls > div:first-
   flex: 1 1 360px !important;
 }
 
-html[data-ui="fluid"] .pi-fluid-composer-panel .pi-command-controls > div:nth-child(2) {
-  flex: 0 0 8px !important;
-}
-
 html[data-ui="fluid"] .pi-fluid-composer-panel .pi-command-controls > div:last-child {
   flex: 0 1 auto !important;
   margin-left: auto !important;
@@ -2276,10 +2266,6 @@ html[data-ui="fluid"] .pi-fluid-composer-panel .pi-command-controls {
 
 html[data-ui="fluid"] .pi-fluid-composer-panel .pi-command-controls > div:first-child {
     flex: 1 1 100% !important;
-  }
-
-html[data-ui="fluid"] .pi-fluid-composer-panel .pi-command-controls > div:nth-child(2) {
-    display: none !important;
   }
 
 html[data-ui="fluid"] .pi-fluid-composer-panel .pi-command-controls > div:last-child {
