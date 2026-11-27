@@ -8,7 +8,7 @@ v0.6.25 · MIT
 
 浏览会话 · 流式对话 · 模型与工具管理 · 工作区预览 · 受控远程分析
 
-![Next.js](https://img.shields.io/badge/Next.js-16.3-000?logo=nextdotjs&logoColor=white)
+![Next.js](https://img.shields.io/badge/Next.js-16.4.6-000?logo=nextdotjs&logoColor=white)
 ![React](https://img.shields.io/badge/React-19.2-087EA4?logo=react&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?logo=typescript&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-%E2%89%A522.19-5FA04E?logo=nodedotjs&logoColor=white)
@@ -85,6 +85,7 @@ Pi Web Seeker 面向希望在浏览器里使用 Pi 的开发者。它的核心�
 
 - 图片上传与粘贴
 - 提示词片段与输入历史回溯
+- 新会话提供快捷提示词入口，快速填入常用任务
 - 按会话保存草稿，切换会话不丢失
 - Agent 运行中发送引导（steer）和补充指令
 
@@ -102,6 +103,8 @@ Pi Web Seeker 面向希望在浏览器里使用 Pi 的开发者。它的核心�
 - 侧边栏工作区选择：本机访问使用系统原生目录选择器，远程或 Docker 环境使用网页目录浏览器
 - 文件树浏览、文件名搜索，Git tracked 文件优先展示
 - 代码高亮、Markdown 渲染（含 KaTeX 数学公式）、HTML、图片和音频预览
+- Jupyter Notebook（`.ipynb`）只读预览：展示 Markdown、代码单元格及已保存的输出，不执行代码；文件预览上限为 10 MiB，单元格和输出也有数量及大小限制
+- Changes 面板汇总当前会话中编辑工具报告的文件变更和可用 diff，不依赖 Git
 - 所有文件访问经过 allowed-roots 校验，并阻断通过 symlink 逃逸到工作区之外
 
 ### Quick Chat
@@ -186,10 +189,10 @@ Remote 面板为每个正式会话维持最多一个活动连接，Agent 工具�
 
 | 层 | 选型 |
 | :--- | :--- |
-| **框架** | Next.js 16.3.1（App Router、Route Handlers） |
+| **框架** | Next.js 16.4.6（App Router、Route Handlers） |
 | **UI** | React 19.2 · TypeScript 6（`strict: true`）· Tailwind CSS 4 |
 | **运行时** | Node.js 22.19.0+（开发与构建使用 24.18.0） |
-| **智能体内核** | `@earendil-works/pi-coding-agent` 0.84.1 · `@earendil-works/pi-ai` 0.84.1 |
+| **智能体内核** | `@earendil-works/pi-coding-agent` 1.6.1 · `@earendil-works/pi-ai` 1.6.1 |
 | **渲染** | react-markdown + remark-gfm / remark-math + rehype-katex · react-syntax-highlighter |
 | **远程** | ssh2 · telnet-client |
 | **终端** | @xterm/xterm · @xterm/addon-fit |
@@ -349,8 +352,8 @@ PI_WEB_ACCESS_TOKEN=<long-random-token> node bin/pi-web.js
 ## 开发
 
 ```bash
-git clone git@git.staff.sina.com.cn:it/piweb-seeker.git
-cd piweb-seeker
+git clone https://github.com/linky-fan/pi-web-seeker.git
+cd pi-web-seeker
 npm install
 npm run dev
 ```
@@ -382,6 +385,7 @@ npm run typecheck                       # CI 同款类型检查
 npm run lint                            # ESLint
 npm test                                # 全量测试
 npm run test:remote                     # Remote 行为测试
+npm run test:notebook                   # Notebook 解析测试
 node scripts/agents-md.mjs check --path AGENTS.md   # 开发约定校验
 ```
 
