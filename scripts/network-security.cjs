@@ -19,12 +19,11 @@ function assertNetworkAccessConfigured(host, accessToken) {
   );
 }
 
-function browserLaunchUrl(host, port, accessToken) {
+function browserLaunchUrl(host, port) {
   const normalizedHost = String(host ?? "").trim().replace(/^\[|\]$/g, "");
   const openHost = normalizedHost === [0, 0, 0, 0].join(".") || normalizedHost === "::" ? "localhost" : normalizedHost;
   const browserHost = openHost.includes(":") ? `[${openHost}]` : openHost;
-  const token = String(accessToken ?? "").trim();
-  return `http://${browserHost}:${port}${token ? `/?token=${encodeURIComponent(token)}` : ""}`;
+  return `http://${browserHost}:${port}`;
 }
 
 module.exports = { assertNetworkAccessConfigured, browserLaunchUrl, isLoopbackHost };

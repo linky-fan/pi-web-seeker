@@ -33,10 +33,11 @@ export const ComposerRuntimeControls = memo(function ComposerRuntimeControls(pro
           <button
             onClick={() => menus.setThinkingDropdownOpen((open) => !open)}
             title={props.t("chat.thinkingTitle")}
+            aria-label={props.t("chat.thinkingTitle")}
             style={{
-              display: "flex", alignItems: "center", gap: 5, padding: "8px 12px", height: 32,
+              display: "flex", alignItems: "center", gap: 4, padding: "0 7px", height: 32,
               background: menus.thinkingDropdownOpen ? "var(--bg-hover)" : "none", border: "none", borderRadius: 9,
-              color: "var(--text-muted)", cursor: "pointer", fontSize: 12, transition: "background 0.12s, color 0.12s",
+              color: "var(--text-muted)", cursor: "pointer", fontSize: 11.5, transition: "background 0.12s, color 0.12s",
             }}
             onMouseEnter={(event) => {
               event.currentTarget.style.background = "var(--bg-hover)";
@@ -113,9 +114,9 @@ export const ComposerRuntimeControls = memo(function ComposerRuntimeControls(pro
             <button
               onClick={props.isCompacting ? props.onAbortCompaction : props.onCompact}
               style={{
-                display: "flex", alignItems: "center", gap: 5, padding: "8px 12px", height: 32,
+                display: "flex", alignItems: "center", gap: 4, padding: "0 7px", height: 32,
                 background: compactBg, border: `1px solid ${compactBorder}`, borderRadius: 9,
-                color: compactColor, cursor: "pointer", fontSize: 12,
+                color: compactColor, cursor: "pointer", fontSize: 11.5,
                 transition: "background 0.12s, color 0.12s, border-color 0.12s",
               }}
               onMouseEnter={(event) => {
@@ -137,7 +138,7 @@ export const ComposerRuntimeControls = memo(function ComposerRuntimeControls(pro
               )}
               <span
                 aria-label={hasContextWindow ? props.t("chat.contextUsage", { label: contextLabel }) : props.t("chat.contextUsageUnavailable")}
-                style={{ display: "grid", gap: 2, width: 34, minWidth: 34, padding: "3px 5px", borderRadius: 7, border: `1px solid ${contextTone.border}`, background: contextTone.bg, color: contextTone.color, fontSize: 10, lineHeight: 1, fontFamily: "var(--font-mono)", fontVariantNumeric: "tabular-nums" }}
+                style={{ display: "grid", gap: 2, width: 30, minWidth: 30, padding: "2px 4px", borderRadius: 6, border: `1px solid ${contextTone.border}`, background: contextTone.bg, color: contextTone.color, fontSize: 9.5, lineHeight: 1, fontFamily: "var(--font-mono)", fontVariantNumeric: "tabular-nums" }}
               >
                 <span style={{ textAlign: "center" }}>{contextLabel}</span>
                 <span style={{ position: "relative", display: "block", height: 2, overflow: "hidden", borderRadius: 999, background: "rgba(127,127,127,0.18)" }}>
@@ -165,7 +166,8 @@ export const ComposerRuntimeControls = memo(function ComposerRuntimeControls(pro
         <button
           data-motion-control onClick={props.onSoundToggle}
           title={props.soundEnabled ? props.t("chat.soundOnTitle") : props.t("chat.soundOffTitle")}
-          style={{ display: "flex", alignItems: "center", justifyContent: "center", width: 32, height: 32, padding: 0, background: "none", border: "none", borderRadius: 9, color: props.soundEnabled ? "var(--text-muted)" : "var(--text-dim)", cursor: "pointer", opacity: props.soundEnabled ? 1 : 0.55, transition: "background 0.12s, color 0.12s, opacity 0.12s" }}
+          aria-label={props.soundEnabled ? props.t("chat.soundOnTitle") : props.t("chat.soundOffTitle")}
+          style={{ display: "flex", alignItems: "center", justifyContent: "center", width: 28, height: 32, padding: 0, background: "none", border: "none", borderRadius: 9, color: props.soundEnabled ? "var(--text-muted)" : "var(--text-dim)", cursor: "pointer", opacity: props.soundEnabled ? 1 : 0.55, transition: "background 0.12s, color 0.12s, opacity 0.12s" }}
           onMouseEnter={(event) => {
             event.currentTarget.style.background = "var(--bg-hover)";
             event.currentTarget.style.color = "var(--text)";

@@ -24,15 +24,15 @@ test("does not treat blank tokens as configured", () => {
   assert.throws(() => assertNetworkAccessConfigured(wildcardAddress, "  "), /PI_WEB_ACCESS_TOKEN is required/);
 });
 
-test("browser launch URLs initialize token-authenticated sessions safely", () => {
+test("browser launch URLs never contain the access token", () => {
   assert.equal(browserLaunchUrl("localhost", "30141"), "http://localhost:30141");
   assert.equal(
     browserLaunchUrl([0, 0, 0, 0].join("."), "30141", "test & token"),
-    "http://localhost:30141/?token=test%20%26%20token",
+    "http://localhost:30141",
   );
-  assert.equal(browserLaunchUrl("[::]", "30141", "token"), "http://localhost:30141/?token=token");
+  assert.equal(browserLaunchUrl("[::]", "30141", "token"), "http://localhost:30141");
   assert.equal(
     browserLaunchUrl("2001:db8::1", "30141", "token"),
-    "http://[2001:db8::1]:30141/?token=token",
+    "http://[2001:db8::1]:30141",
   );
 });

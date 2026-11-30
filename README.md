@@ -347,7 +347,7 @@ node bin/pi-web.js --hostname %PI_WEB_BIND_HOST%
 PI_WEB_ACCESS_TOKEN=<long-random-token> node bin/pi-web.js
 ```
 
-首次通过 `http://<host>:30141/?token=<token>` 访问后，服务端会写入 HttpOnly cookie 并跳转回普通页面。令牌会短暂出现在首次请求 URL 中，且 HTTP 不加密令牌；不要在不可信网络直接暴露服务，局域网部署应使用 HTTPS 反向代理。API 客户端也可以使用 `Authorization: Bearer <token>` 或 `x-pi-web-token` 请求头。
+首次访问时在登录页面输入令牌，服务端验证后写入 HttpOnly cookie。旧的 URL 令牌链接不再有效；普通 HTTP 不加密令牌，不要在不可信网络直接暴露服务，局域网部署应使用 HTTPS 反向代理。建议更换曾出现在 URL 中的令牌。API 客户端也可以使用 `Authorization: Bearer <token>` 或 `x-pi-web-token` 请求头。
 
 ## 开发
 

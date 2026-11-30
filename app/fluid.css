@@ -2075,8 +2075,8 @@ html[data-ui="fluid"] .pi-fluid-composer-panel .pi-command-controls {
   min-height: var(--fluid-composer-toolbar-height);
   margin: 0 !important;
   padding: 7px 10px !important;
-  gap: 5px !important;
-  row-gap: 5px !important;
+  gap: 4px !important;
+  row-gap: 4px !important;
   border: 0 !important;
   border-top: 1px solid color-mix(in srgb, var(--border) 76%, transparent) !important;
   border-radius: 0 0 var(--fluid-composer-panel-radius) var(--fluid-composer-panel-radius) !important;
@@ -2091,7 +2091,7 @@ html[data-ui="fluid"] .pi-fluid-composer-panel .pi-command-controls > div {
 }
 
 html[data-ui="fluid"] .pi-fluid-composer-panel .pi-command-controls > div:first-child {
-  flex: 1 1 360px !important;
+  flex: 1 1 300px !important;
 }
 
 html[data-ui="fluid"] .pi-fluid-composer-panel .pi-command-controls > div:last-child {

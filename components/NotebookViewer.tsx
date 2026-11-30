@@ -13,7 +13,7 @@ import {
   parseNotebook,
   type NotebookOutput,
 } from "@/lib/notebook";
-import { normalizeMarkdownMath } from "@/lib/markdown";
+import { markdownMathOptions, normalizeMarkdownMath } from "@/lib/markdown";
 import { containsMath } from "@/lib/markdown-math";
 import { CodeBlockHighlighter } from "./message-view/LazyCodeBlock";
 
@@ -32,7 +32,7 @@ type NotebookRehypePlugins = NonNullable<ComponentProps<typeof ReactMarkdown>["r
 
 const NOTEBOOK_REMARK_PLUGINS: NotebookRemarkPlugins = [
   remarkGfm,
-  [remarkMath, { singleDollarTextMath: true }],
+  [remarkMath, markdownMathOptions],
 ];
 
 const RAW_PREVIEW_MAX_CHARS = 256 * 1024;
@@ -161,7 +161,7 @@ export function NotebookViewer({ filePath, cwd }: NotebookViewerProps) {
 
 function NotebookMarkdown({ source }: { source: string }) {
   const { t } = useLocale();
-  const needsMath = containsMath(source) || /(^|[^\\])\$[^$\n]+\$/.test(source);
+  const needsMath = containsMath(source);
   const [rehypePlugins, setRehypePlugins] = useState<NotebookRehypePlugins>([]);
 
   useEffect(() => {

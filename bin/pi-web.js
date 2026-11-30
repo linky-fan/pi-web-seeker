@@ -78,7 +78,7 @@ const child = spawn(process.execPath, [nextBin, ...nextArgs], {
 });
 
 let browserOpened = false;
-const url = browserLaunchUrl(hostname, port, process.env.PI_WEB_ACCESS_TOKEN);
+const url = browserLaunchUrl(hostname, port);
 
 child.stdout.on("data", (chunk) => {
   const text = chunk.toString();

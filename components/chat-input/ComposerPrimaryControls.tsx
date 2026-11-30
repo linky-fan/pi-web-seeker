@@ -38,7 +38,7 @@ export const ComposerPrimaryControls = memo(function ComposerPrimaryControls(pro
   const [draftNotice, setDraftNotice] = useState(false);
   const reviewerControl = getBuddyReviewerControlPresentation(props.buddyMode, props.reviewerName, props.t);
   return (
-    <div style={{ flex: "1 1 280px", minWidth: 0, display: "flex", alignItems: "center", gap: 4, flexWrap: "wrap", rowGap: 4 }}>
+    <div style={{ flex: "1 1 240px", minWidth: 0, display: "flex", alignItems: "center", gap: 3, flexWrap: "wrap", rowGap: 4 }}>
       {(props.planMode === "plan" || props.buddyMode !== "off" || props.subagentsEnabled) && (
         <button
           type="button"
@@ -50,24 +50,20 @@ export const ComposerPrimaryControls = memo(function ComposerPrimaryControls(pro
             else void props.onPlanModeChange?.("normal");
           }}
           disabled={props.isStreaming}
-          title={props.subagentsEnabled
-            ? props.t("chat.subagentsModeExit")
-            : props.buddyMode !== "off"
+          title={props.subagentsEnabled ? props.t("chat.subagentsModeExit") : props.buddyMode !== "off"
             ? props.t("chat.buddyExit")
             : props.planExecutionMode === "subagent" ? props.t("chat.planModeSubagentHint") : props.t("chat.planModeExit")}
           style={{
-            flexShrink: 0, display: "flex", alignItems: "center", gap: 5, height: 32, padding: "0 9px",
+            flexShrink: 0, display: "flex", alignItems: "center", gap: 4, height: 32, padding: "0 7px",
             background: "rgba(234,179,8,0.10)", border: "1px solid rgba(234,179,8,0.30)", borderRadius: 8,
             color: "rgba(180,130,0,1)", cursor: props.isStreaming ? "not-allowed" : "pointer",
             opacity: props.isStreaming ? 0.64 : 1, fontSize: 11, fontWeight: 700, whiteSpace: "nowrap",
           }}
         >
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
             <path d="M9 11h6" /><path d="M9 15h4" /><path d="M5 4h14v16H5z" /><path d="M8 4V2" /><path d="M16 4V2" />
           </svg>
-          <span>{props.subagentsEnabled
-            ? props.t("chat.subagentsMode")
-            : props.buddyMode === "plan"
+          <span>{props.subagentsEnabled ? props.t("chat.subagentsMode") : props.buddyMode === "plan"
             ? props.t("chat.buddyPlan")
             : props.buddyMode === "code"
               ? props.t("chat.buddyCode")
@@ -90,8 +86,8 @@ export const ComposerPrimaryControls = memo(function ComposerPrimaryControls(pro
           }
         }}
         style={{
-          flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", gap: 4,
-          height: 32, padding: "0 7px", background: props.attachmentCount ? "var(--bg-selected)" : "var(--bg-panel-paint)",
+          flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", gap: 3,
+          height: 32, padding: "0 6px", background: props.attachmentCount ? "var(--bg-selected)" : "var(--bg-panel-paint)",
           border: "1px solid var(--border)", borderRadius: 8, color: props.attachmentCount ? "var(--accent)" : "var(--text-muted)",
           cursor: "pointer", fontSize: 11, fontWeight: 600, whiteSpace: "nowrap",
           transition: "background 0.12s, color 0.12s, border-color 0.12s",
@@ -107,7 +103,7 @@ export const ComposerPrimaryControls = memo(function ComposerPrimaryControls(pro
           event.currentTarget.style.borderColor = "var(--border)";
         }}
       >
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
           <rect x="3" y="3" width="18" height="18" rx="2" ry="2" /><circle cx="8.5" cy="8.5" r="1.5" /><polyline points="21 15 16 10 5 21" />
         </svg>
         <span style={{ lineHeight: 1 }}>{props.t("chat.attachImageShort")}</span>
@@ -127,8 +123,8 @@ export const ComposerPrimaryControls = memo(function ComposerPrimaryControls(pro
           aria-haspopup="menu"
           aria-expanded={menus.snippetDropdownOpen}
           style={{
-            flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", gap: 4,
-            height: 32, padding: "0 7px", background: menus.snippetDropdownOpen ? "var(--bg-hover)" : "var(--bg-panel-paint)",
+            flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", gap: 3,
+            height: 32, padding: "0 6px", background: menus.snippetDropdownOpen ? "var(--bg-hover)" : "var(--bg-panel-paint)",
             border: "1px solid var(--border)", borderRadius: 8, color: menus.snippetDropdownOpen ? "var(--accent)" : "var(--text-muted)",
             cursor: "pointer", fontSize: 11, fontWeight: 600, whiteSpace: "nowrap", transition: "background 0.12s, color 0.12s, border-color 0.12s",
           }}
@@ -143,7 +139,7 @@ export const ComposerPrimaryControls = memo(function ComposerPrimaryControls(pro
             event.currentTarget.style.borderColor = "var(--border)";
           }}
         >
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
             <path d="M4 6h16" /><path d="M4 12h10" /><path d="M4 18h7" /><path d="M17 14l3 3-3 3" />
           </svg>
           <span style={{ lineHeight: 1 }}>{props.showQuickStart ? props.t("quickStart.menuShort") : props.t("chat.promptSnippetsShort")}</span>
@@ -218,10 +214,12 @@ export const ComposerPrimaryControls = memo(function ComposerPrimaryControls(pro
               menus.setModelDropdownOpen((open) => !open);
             }}
             disabled={props.isStreaming}
+            title={props.currentName}
+            aria-label={props.currentName}
             style={{
-              display: "flex", alignItems: "center", gap: 4, padding: "8px 9px", height: 32, maxWidth: 150, overflow: "hidden",
+              display: "flex", alignItems: "center", gap: 3, padding: "0 7px", height: 32, maxWidth: 124, overflow: "hidden",
               background: menus.modelDropdownOpen ? "var(--bg-hover)" : "none", border: "none", borderRadius: 9,
-              color: "var(--text-muted)", cursor: props.isStreaming ? "not-allowed" : "pointer", fontSize: 12,
+              color: "var(--text-muted)", cursor: props.isStreaming ? "not-allowed" : "pointer", fontSize: 11.5,
               opacity: props.isStreaming ? 0.5 : 1, transition: "background 0.12s, color 0.12s",
             }}
             onMouseEnter={(event) => {
@@ -289,9 +287,9 @@ export const ComposerPrimaryControls = memo(function ComposerPrimaryControls(pro
         <div ref={menus.reviewerDropdownRef} data-motion-control style={{ position: "relative", flexShrink: 0 }}>
           <button
             type="button" aria-haspopup="menu" aria-expanded={menus.reviewerDropdownOpen} disabled={props.isStreaming}
-            onClick={() => menus.setReviewerDropdownOpen((open) => !open)} title={reviewerControl.title}
+            onClick={() => menus.setReviewerDropdownOpen((open) => !open)} title={reviewerControl.label} aria-label={reviewerControl.label}
             style={{
-              height: 32, maxWidth: 150, display: "flex", alignItems: "center", gap: 4, padding: "0 7px",
+              height: 32, maxWidth: 124, display: "flex", alignItems: "center", gap: 3, padding: "0 6px",
               background: menus.reviewerDropdownOpen ? "var(--bg-hover)" : "var(--bg-panel-paint)",
               border: `1px solid ${props.buddyMode !== "off" ? "rgba(234,179,8,0.28)" : "var(--border)"}`,
               borderRadius: 8, color: props.buddyMode !== "off" ? "rgba(180,130,0,1)" : "var(--text-muted)",
@@ -299,8 +297,8 @@ export const ComposerPrimaryControls = memo(function ComposerPrimaryControls(pro
               fontSize: 11, fontWeight: 650, whiteSpace: "nowrap", transition: "background 0.12s, color 0.12s, border-color 0.12s",
             }}
           >
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}><path d="M12 3l7 3v5c0 4.6-2.8 8-7 10-4.2-2-7-5.4-7-10V6l7-3z" /><path d="M9 12l2 2 4-4" /></svg>
-            <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{reviewerControl.label}</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}><path d="M12 3l7 3v5c0 4.6-2.8 8-7 10-4.2-2-7-5.4-7-10V6l7-3z" /><path d="M9 12l2 2 4-4" /></svg>
+            <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{reviewerControl.shortLabel ?? reviewerControl.label}</span>
             <svg width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.5" style={{ flexShrink: 0, opacity: 0.7 }}><path d="M2 3.5L5 6.5L8 3.5" /></svg>
           </button>
           {menus.reviewerDropdownOpen && (

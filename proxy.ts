@@ -21,26 +21,6 @@ function hasValidToken(req: NextRequest, expected: string): boolean {
   return headerToken === expected || explicitHeaderToken === expected || cookieToken === expected;
 }
 
-function loginWithQueryToken(req: NextRequest, expected: string): NextResponse | null {
-  if (req.nextUrl.pathname.startsWith("/api/")) return null;
-
-  const provided = req.nextUrl.searchParams.get("token") ?? req.nextUrl.searchParams.get("access_token");
-  if (provided !== expected) return null;
-
-  const url = req.nextUrl.clone();
-  url.searchParams.delete("token");
-  url.searchParams.delete("access_token");
-
-  const res = NextResponse.redirect(url);
-  res.cookies.set(ACCESS_COOKIE, expected, {
-    httpOnly: true,
-    sameSite: "strict",
-    secure: req.nextUrl.protocol === "https:",
-    path: "/",
-  });
-  return res;
-}
-
 export function proxy(req: NextRequest) {
   const expected = getAccessToken();
   const rejected = localRequestRejection({
@@ -56,17 +36,18 @@ export function proxy(req: NextRequest) {
   }
   if (!expected) return NextResponse.next();
 
-  const loginResponse = loginWithQueryToken(req, expected);
-  if (loginResponse) return loginResponse;
+  if (req.nextUrl.pathname === "/login" || req.nextUrl.pathname === "/api/access-login") return NextResponse.next();
 
   if (!req.nextUrl.pathname.startsWith("/api/")) {
     if (hasValidToken(req, expected)) {
       return NextResponse.next();
     }
-    return new NextResponse("Unauthorized", {
-      status: 401,
-      headers: { "WWW-Authenticate": "Bearer" },
-    });
+    const loginUrl = req.nextUrl.clone();
+    const host = req.headers.get("host");
+    if (host) loginUrl.host = host;
+    loginUrl.pathname = "/login";
+    loginUrl.search = "";
+    return NextResponse.redirect(loginUrl);
   }
 
   if (hasValidToken(req, expected)) {

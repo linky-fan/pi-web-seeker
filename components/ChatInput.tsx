@@ -178,7 +178,7 @@ export const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(function Ch
           onSendQueued={draft.sendQueued}
           t={t}
         />
-        <div ref={bottomBarRef} className="pi-command-controls" style={{ marginTop: 8, display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap", rowGap: 6 }}>
+        <div ref={bottomBarRef} className="pi-command-controls" style={{ marginTop: 8, display: "flex", alignItems: "center", gap: 4, flexWrap: "wrap", rowGap: 4 }}>
           <ComposerPrimaryControls
             imageInputId={imageInputId}
             attachmentCount={draft.attachedImages.length}

@@ -5,6 +5,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const root = resolvePath(dirname(fileURLToPath(import.meta.url)), "..");
 
 export async function resolve(specifier, context, nextResolve) {
+  if (specifier === "next/server") return nextResolve("next/server.js", context);
   const candidates = [];
   if (specifier.startsWith("@/")) candidates.push(resolvePath(root, specifier.slice(2)));
   else if (specifier.startsWith("./") || specifier.startsWith("../")) {

@@ -56,7 +56,7 @@ npm run dev
 PI_WEB_ACCESS_TOKEN=<long-random-token> npm run dev
 ```
 
-首次打开 `http://<host>:30141/?token=your-long-random-token` 后，服务端写入 HttpOnly cookie 并跳转回普通页面。初始 URL 会短暂携带令牌，可能进入浏览器或反向代理日志；普通 HTTP 也不会加密令牌，请勿在不可信网络直接暴露，局域网部署应使用 HTTPS 反向代理。脚本访问 API 时可以使用：
+首次访问时在登录页面输入令牌，服务端验证后写入 HttpOnly cookie。旧的 URL 令牌链接不再有效，建议更换曾出现在 URL 中的令牌；普通 HTTP 不会加密令牌，请勿在不可信网络直接暴露，局域网部署应使用 HTTPS 反向代理。脚本访问 API 时可以使用：
 
 ```text
 Authorization: Bearer <token>

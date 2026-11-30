@@ -72,6 +72,7 @@ export function getBuddyCommandDisabledReason(
 export interface BuddyReviewerControlPresentation {
   title: string;
   label: string;
+  shortLabel?: string;
   hint: string;
 }
 
@@ -88,12 +89,14 @@ export function getBuddyReviewerControlPresentation(
     return {
       title: t("chat.buddyConfigure"),
       label: t("chat.buddyConfigure"),
+      shortLabel: t("chat.buddyConfigureShort"),
       hint: t("chat.buddyConfigureHint"),
     };
   }
   return {
     title: t("chat.buddyReviewer"),
     label: reviewerName ? `${t("chat.buddyReviewer")} · ${reviewerName}` : t("chat.buddyReviewerSelect"),
+    shortLabel: reviewerName ?? t("chat.buddyReviewerSelect"),
     hint: t("chat.buddyReviewerHint"),
   };
 }

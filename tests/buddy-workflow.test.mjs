@@ -60,17 +60,23 @@ test("composer presents Buddy configuration separately from an active reviewer",
   assert.deepEqual(getBuddyReviewerControlPresentation("off", "Review Model", t), {
     title: "chat.buddyConfigure",
     label: "chat.buddyConfigure",
+    shortLabel: "chat.buddyConfigureShort",
     hint: "chat.buddyConfigureHint",
   });
   for (const mode of ["plan", "code"]) {
     assert.deepEqual(getBuddyReviewerControlPresentation(mode, "Review Model", t), {
       title: "chat.buddyReviewer",
       label: "chat.buddyReviewer · Review Model",
+      shortLabel: "Review Model",
       hint: "chat.buddyReviewerHint",
     });
   }
   assert.equal(
     getBuddyReviewerControlPresentation("code", null, t).label,
+    "chat.buddyReviewerSelect",
+  );
+  assert.equal(
+    getBuddyReviewerControlPresentation("code", null, t).shortLabel,
     "chat.buddyReviewerSelect",
   );
 });
